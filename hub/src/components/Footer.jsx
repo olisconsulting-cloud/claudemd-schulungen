@@ -10,13 +10,13 @@ export default function Footer() {
           knapp, konkret, ueberpruefbar, mit Verweisen statt Kopien.
         </p>
         <div className="footer-links">
-          <a href="../claudemd-verstehen/dist/index.html">Einsteiger-Version</a>
-          <a href="../claudemd-mastery/dist/index.html">Pro-Schulung</a>
-          <a href="../claudemd-universum/rules/dist/index.html">rules/*.md</a>
-          <a href="../claudemd-universum/skills/dist/index.html">SKILL.md</a>
-          <a href="../claudemd-universum/context/dist/index.html">CONTEXT.md</a>
-          <a href="../claudemd-universum/references/dist/index.html">REFERENCES.md</a>
-          <a href="../claudemd-universum/agents/dist/index.html">AGENTS.md</a>
+          <a href="../../claudemd-verstehen/dist/index.html">Einsteiger-Version</a>
+          <a href="../../claudemd-mastery/dist/index.html">Pro-Schulung</a>
+          <a href="../../claudemd-universum/rules/dist/index.html">rules/*.md</a>
+          <a href="../../claudemd-universum/skills/dist/index.html">SKILL.md</a>
+          <a href="../../claudemd-universum/context/dist/index.html">CONTEXT.md</a>
+          <a href="../../claudemd-universum/references/dist/index.html">REFERENCES.md</a>
+          <a href="../../claudemd-universum/agents/dist/index.html">AGENTS.md</a>
         </div>
         <div className="footer-meta">
           CLAUDE.md Schulung · Uebersicht · v1.0 · Stand April 2026

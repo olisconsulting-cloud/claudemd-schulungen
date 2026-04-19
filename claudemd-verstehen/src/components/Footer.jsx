@@ -9,7 +9,7 @@ export default function Footer() {
           daneben die Pro-Version mit allen Zahlen, Quellen und interaktiven Werkzeugen.
         </p>
         <div className="footer-links">
-          <a href="../claudemd-mastery/dist/index.html">→ Pro-Version (technisch)</a>
+          <a href="../../claudemd-mastery/dist/index.html">→ Pro-Version (technisch)</a>
           <a href="#k1">→ Zurueck an den Anfang</a>
           <a href="#glossar">→ Glossar</a>
         </div>

@@ -12,7 +12,7 @@ export default function Nav({ progress }) {
         <div className="nav-progress" aria-hidden="true">
           <div className="nav-progress-fill" style={{ width: `${progress}%` }} />
         </div>
-        <a className="nav-pro" href="../claudemd-mastery/dist/index.html" title="Die technische Tiefen-Version fuer Entwickler">
+        <a className="nav-pro" href="../../claudemd-mastery/dist/index.html" title="Die technische Tiefen-Version fuer Entwickler">
           Pro-Version →
         </a>
       </div>
