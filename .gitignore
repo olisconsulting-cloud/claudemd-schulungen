@@ -6,6 +6,5 @@ node_modules/
 .env
 .env.local
 
-# Build-Output wird vom GitHub-Actions-Workflow erzeugt und NICHT committed —
-# der Workflow baut alle 8 Projekte und deployed das Ergebnis direkt auf Pages.
-dist/
+# dist/ wird committed, damit GitHub Pages die fertigen HTMLs direkt servieren kann.
+# Lokaler Workflow: npm run build in jedem Projekt, dann git add/commit.
