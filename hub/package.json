@@ -1,0 +1,23 @@
+{
+  "name": "claudemd-hub",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Zentrale Uebersicht fuer das CLAUDE.md-Schulungs-Ecosystem. Der Startpunkt fuer alle 7 Schulungen.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.3",
+    "vite": "^5.4.11",
+    "vite-plugin-singlefile": "^2.0.3"
+  }
+}

@@ -1,0 +1,11 @@
+node_modules/
+.DS_Store
+.vscode/
+.idea/
+*.log
+.env
+.env.local
+
+# Build-Output wird vom GitHub-Actions-Workflow erzeugt und NICHT committed —
+# der Workflow baut alle 8 Projekte und deployed das Ergebnis direkt auf Pages.
+dist/

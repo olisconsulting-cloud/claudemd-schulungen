@@ -1,0 +1,89 @@
+name: Deploy zu GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: |
+            hub/package-lock.json
+            claudemd-mastery/package-lock.json
+            claudemd-verstehen/package-lock.json
+            claudemd-universum/rules/package-lock.json
+            claudemd-universum/skills/package-lock.json
+            claudemd-universum/context/package-lock.json
+            claudemd-universum/references/package-lock.json
+            claudemd-universum/agents/package-lock.json
+
+      - name: Alle 8 Projekte bauen
+        run: |
+          set -e
+          for d in hub claudemd-mastery claudemd-verstehen \
+                   claudemd-universum/rules \
+                   claudemd-universum/skills \
+                   claudemd-universum/context \
+                   claudemd-universum/references \
+                   claudemd-universum/agents; do
+            echo "=== $d ==="
+            (cd "$d" && npm ci && npm run build)
+          done
+
+      - name: Deploy-Verzeichnis zusammenstellen
+        run: |
+          set -e
+          mkdir -p _deploy
+          # Top-level Root: Redirect auf hub/dist/index.html (der Einstiegspunkt)
+          cp root-redirect.html _deploy/index.html
+          # Struktur 1:1 wie lokal, damit relative Pfade funktionieren
+          mkdir -p _deploy/hub/dist
+          cp hub/dist/index.html _deploy/hub/dist/
+          mkdir -p _deploy/claudemd-mastery/dist
+          cp claudemd-mastery/dist/index.html _deploy/claudemd-mastery/dist/
+          mkdir -p _deploy/claudemd-verstehen/dist
+          cp claudemd-verstehen/dist/index.html _deploy/claudemd-verstehen/dist/
+          for sub in rules skills context references agents; do
+            mkdir -p "_deploy/claudemd-universum/$sub/dist"
+            cp "claudemd-universum/$sub/dist/index.html" "_deploy/claudemd-universum/$sub/dist/"
+          done
+          echo "=== Deploy-Struktur ==="
+          find _deploy -name "index.html"
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _deploy
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy zu Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
