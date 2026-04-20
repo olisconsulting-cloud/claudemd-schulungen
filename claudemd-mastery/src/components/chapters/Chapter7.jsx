@@ -19,7 +19,7 @@ const antiPatterns = [
     title: '/init blind akzeptiert',
     preview: 'Auto-generierter Ordnerbaum',
     bad: '## Directory Structure\n- /src - Source files\n- /tests - Test files\n- /docs - Documentation...',
-    why: 'Auto-generierte CLAUDE.md performt messbar schlechter als leere: −3% Success, +20% Kosten (ETH-Studie).',
+    why: 'Auto-generierte CLAUDE.md performt messbar schlechter als leere: +20% Inference-Kosten und messbar reduzierte Erfolgsrate (Benchmark via blog.lakshminp, 2026).',
     fix: 'Entweder leer lassen oder manuell kuratieren. /init ist Startpunkt, nicht Endpunkt.',
   },
   {
@@ -73,6 +73,13 @@ export default function Chapter7() {
         </div>
 
         <div className="container-narrow" style={{ padding: 0 }}>
+          <div className="metaphor-box">
+            <div className="metaphor-label">In Laien-Worten</div>
+            <p>
+              Ein Zettel, der dem Babysitter nicht hilft, enthaelt Saetze wie „Kinder sind Menschen." — technisch richtig, bringt aber nichts. Genau so nutzlos sind die acht Saetze, die du hier gleich siehst. Der Unterschied: In CLAUDE.md kosten sie auch noch Platz — Platz, der fuer wirklich nuetzliche Hinweise („Die Kleine ist allergisch gegen Walnuss") fehlt.
+            </p>
+          </div>
+
           <Accordion>
             {antiPatterns.map((a, i) => (
               <AccordionItem key={i} title={`${String(i + 1).padStart(2, '0')} · ${a.title}`} preview={a.preview}>

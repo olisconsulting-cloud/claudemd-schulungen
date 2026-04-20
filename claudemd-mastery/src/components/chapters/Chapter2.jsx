@@ -204,16 +204,30 @@ export default function Chapter2() {
             <cite>— Anthropic Docs · code.claude.com/docs/en/memory</cite>
           </blockquote>
 
+          <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', marginTop: 'var(--s-3)' }}>
+            <em>Footnote zur Zonen-Tabelle: „Zeilen" sind nicht dasselbe wie „Instructions". Eine
+            Zeile enthaelt im Schnitt ~0,6 Slots (siehe Kapitel 3, Hierarchie-Rechner). Die Prozent-
+            Werte oben ergeben sich aus der Jaroslawicz-Kurve (arxiv 2507.11538) plus der Anthropic-
+            Empfehlung „unter 200 Zeilen" — einzeln abweichende Werte fuer konkrete Modelle siehe
+            interaktiven Chart oben.</em>
+          </p>
+
           <h3>Die ETH-Bombe</h3>
           <p>
-            Eine ETH-Zürich-Benchmark-Studie (1.188 Runs über Haiku, Sonnet, Opus) hat etwas
-            Kontraintuitives gefunden: <strong>Eine leere CLAUDE.md war im Durchschnitt der beste
-            Baseline-Zustand.</strong> Schlechter als leer: LLM-generierte CLAUDE.md-Files.
+            Ein bei blog.lakshminp (April 2026) berichteter Benchmark — 1.188 Runs über Haiku, Sonnet
+            und Opus, zwoelf Coding-Tasks, zehn Instruction-Profile — hat etwas Kontraintuitives gefunden:
+            <strong> eine leere CLAUDE.md war im Durchschnitt der beste Baseline-Zustand.</strong>
+            Schlechter als leer: LLM-generierte CLAUDE.md-Files.
           </p>
           <p>
             <span className="badge badge-info">Zahl</span> Auto-generierte Files (z.B. aus einem
-            naiven <code>/init</code>) kosten im Schnitt: <strong>−3% Task-Success, +20% Inference-Kosten,
-            2–4 zusätzliche Reasoning-Steps.</strong> Gegen <em>gar kein</em> File.
+            naiven <code>/init</code>) erhoehen die Inferenz-Kosten um <strong>ueber 20 %</strong> und
+            reduzieren messbar die Erfolgsrate gegenüber <em>gar keiner</em> Datei.
+          </p>
+          <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)' }}>
+            <em>Quelle: blog.lakshminp.com · April 2026. Wortlaut: „context files […] tend to reduce
+            task success rates compared to providing no repository context at all. And they increase
+            inference cost by over 20%."</em>
           </p>
           <p>
             <strong>Was das bedeutet:</strong> Eine CLAUDE.md-Datei ist kein passives Asset.

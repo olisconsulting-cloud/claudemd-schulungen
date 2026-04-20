@@ -74,9 +74,15 @@ export default function Chapter10() {
               <p>
                 Das ist der haeufigste Fehler: Man schaut nur auf die Projekt-Datei. Claude sieht aber <em>alles</em> gleichzeitig:
               </p>
-              <pre>{`wc -l ~/.claude/CLAUDE.md \\
-       ~/.claude/rules/*.md \\
-       ./CLAUDE.md`}</pre>
+              <pre>{`# Robust auch bei leerem rules/-Ordner:
+shopt -s nullglob
+wc -l ~/.claude/CLAUDE.md \\
+      ~/.claude/rules/*.md \\
+      .claude/rules/*.md \\
+      ./CLAUDE.md 2>/dev/null`}</pre>
+              <p style={{ marginBottom: 0, fontSize: '0.9rem', color: 'var(--text-muted)' }}>
+                <em>Das <code>shopt -s nullglob</code> sorgt dafuer, dass leere Globs sauber expandieren — sonst wirft Bash einen „No such file"-Fehler, wenn du (noch) keine Rules-Dateien hast. Das <code>2&gt;/dev/null</code> unterdrueckt Fehler bei fehlender Projekt-CLAUDE.md.</em>
+              </p>
               <p style={{ marginBottom: 0 }}>
                 Ueber 200? Optimieren. Der Hierarchie-Rechner in Kapitel 3 hilft dir, den Summen-Effekt zu visualisieren.
               </p>
