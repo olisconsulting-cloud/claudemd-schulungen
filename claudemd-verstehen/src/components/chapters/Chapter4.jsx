@@ -55,6 +55,7 @@ export default function Chapter4() {
 
           <AccordionItem title="Beispiel 2 — Abweichungen vom Normalen" preview="Weil dein Projekt Besonderheiten hat">
             <p>Jedes Projekt hat Eigenheiten, die ueblich waeren — aber bei euch eben <em>anders</em> sind.</p>
+            <p style={{ marginTop: 0, marginBottom: 'var(--s-2)', fontSize: '0.9rem', color: 'var(--text-muted)' }}><em>„Branches" sind parallele Arbeits-Linien in Git — im Glossar erklaert.</em></p>
             <pre>{`## Konventionen
 - Branches heissen typ/kurzbeschreibung (z.B. feat/dark-mode)
 - Commit-Nachrichten auf Deutsch, nicht Englisch

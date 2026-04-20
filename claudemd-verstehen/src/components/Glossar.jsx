@@ -15,6 +15,10 @@ export default function Glossar() {
             <p>Anthropic ist die Firma, die das KI-Modell Claude entwickelt. Sitz in San Francisco, gegruendet 2021 von ehemaligen OpenAI-Forschern. Die offizielle Dokumentation zu allem, was hier vorkommt, findest du auf <code>code.claude.com/docs</code> und <code>anthropic.com</code>.</p>
           </AccordionItem>
 
+          <AccordionItem title="Branch" preview="Eine eigenstaendige Arbeits-Linie in Git">
+            <p>Ein Branch (Englisch fuer „Zweig") ist eine parallele Arbeits-Linie in Git. Man koennte sagen: ein zweites Regal, auf dem du an einem neuen Feature baust, waehrend das Hauptregal unveraendert bleibt. Wenn du fertig bist, kannst du deinen Branch zurueck ins Hauptregal mischen („mergen") oder wegwerfen. Verhindert, dass halbfertige Sachen die anderen stoeren.</p>
+          </AccordionItem>
+
           <AccordionItem title="CLAUDE.md" preview="Die Datei, um die sich alles dreht">
             <p>Eine normale Text-Datei mit normalen Saetzen drin, die die KI automatisch liest, bevor sie arbeitet. Es gibt sie global (fuer alle Projekte) und pro Projekt. Inhalt: knapp, konkret, ueberpruefbar — keine Selbstverstaendlichkeiten, keine Prosa-Wuesten.</p>
           </AccordionItem>
@@ -25,6 +29,10 @@ export default function Glossar() {
 
           <AccordionItem title="Commit / committen" preview="Einen Stand des Codes festhalten">
             <p>„Committen" heisst: Eine Gruppe von Code-Aenderungen unter einem Namen abspeichern, sodass man spaeter dahin zurueckkehren kann. Jeder Commit hat eine Nachricht, die erklaert, was sich geaendert hat. Git ist das Werkzeug, das das macht.</p>
+          </AccordionItem>
+
+          <AccordionItem title="Gotchas" preview="Unsichtbare Fallen, die man nur durch Erfahrung kennt">
+            <p>Englisch fuer „Stolperfallen" — die unerwarteten Eigenheiten in einem Projekt, die nirgends dokumentiert sind und die ein Aussenstehender erst trifft, wenn es knallt. Typische Beispiele: „Port 5433 statt 5432", „bei Deploys muss vorher ein bestimmter Befehl laufen", „Framework X bricht, wenn man Y aendert". Genau die Saetze, die in CLAUDE.md echten Wert haben.</p>
           </AccordionItem>
 
           <AccordionItem title="Context / Kontext / Context-Window" preview="Das Kurzzeitgedaechtnis der KI">
@@ -48,11 +56,15 @@ export default function Glossar() {
           </AccordionItem>
 
           <AccordionItem title="MEMORY.md" preview="Die automatische Gedaechtnis-Datei">
-            <p>MEMORY.md ist eine spezielle Datei, in der Claude Code <em>selbst</em> Erkenntnisse aus vorherigen Sitzungen speichert. Du musst sie nicht selbst pflegen — die KI schreibt sie, wenn du sagst „merk dir das". Sie zaehlt zum gleichen Gedaechtnis-Budget wie CLAUDE.md.</p>
+            <p>MEMORY.md ist eine spezielle Datei, in der Claude Code <em>selbst</em> Erkenntnisse aus vorherigen Sitzungen speichert. Du musst sie nicht selbst pflegen — die KI schreibt sie, wenn du sagst „merk dir das". Anders als CLAUDE.md wird MEMORY.md nicht vollstaendig geladen: Bei Session-Start liest Claude Code nur die ersten 200 Zeilen (oder die ersten 25 KB, je nachdem was zuerst kommt) automatisch ein. Der Rest wird nur bei Bedarf nachgelesen.</p>
           </AccordionItem>
 
           <AccordionItem title="Prompt" preview="Die Nachricht an die KI">
             <p>Ein Prompt ist eine Nachricht an die KI. Im weitesten Sinne ist alles, was die KI liest, ein Prompt — auch CLAUDE.md. Daher die Faustregel: Je klarer und kuerzer ein Prompt, desto besser das Ergebnis.</p>
+          </AccordionItem>
+
+          <AccordionItem title="Rules-Datei / rules/" preview="Thematische Extra-Zettel neben CLAUDE.md">
+            <p>Rules-Dateien sind thematisch sortierte Extra-Zettel, die neben CLAUDE.md existieren — zum Beispiel <code>rules/always-git.md</code> fuer alle Git-Regeln, <code>rules/always-security.md</code> fuer Sicherheit. Sie liegen entweder global (in <code>~/.claude/rules/</code>) oder projektspezifisch (in <code>.claude/rules/</code>, ueber Git geteilt). Der Vorteil: Man kann Regeln nach Thema gruppieren, ohne CLAUDE.md zu aufblasen. Mehr dazu im erweiterten Universum.</p>
           </AccordionItem>
 
           <AccordionItem title="Skill" preview="Eine bei Bedarf ladbare Faehigkeit">
