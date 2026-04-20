@@ -24,6 +24,7 @@ export default function Chapter1() {
         <h3>Die Anatomie einer SKILL.md</h3>
 
         <pre>{`---
+name: landing-page
 description: Landing Pages nach goldenem Schnitt bauen
 ---
 
