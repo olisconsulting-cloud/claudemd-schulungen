@@ -112,10 +112,12 @@ paths:
         </div>
 
         <div className="card">
-          <h4 style={{ marginTop: 0, color: 'var(--bad)' }}>✗ Projekt-spezifische Gotchas</h4>
+          <h4 style={{ marginTop: 0, color: 'var(--bad)' }}>✗ Projekt-Details in die falsche Ebene</h4>
           <p style={{ marginBottom: 0, fontSize: '0.95rem' }}>
-            „Unsere Test-DB laeuft auf Port 5433" gehoert in die Projekt-CLAUDE.md. Nicht global in rules/.
-            rules/ ist per Definition global (liegt in <code>~/.claude/</code>).
+            „Unsere Test-DB laeuft auf Port 5433" gehoert in die Projekt-CLAUDE.md oder in
+            <code> .claude/rules/</code> (Projekt-Level). NICHT in <code>~/.claude/rules/</code> (User-Level),
+            weil das waere auf allen deinen anderen Projekten aktiv.
+            Merke: rules/ gibt es auf zwei Ebenen — waehle bewusst, welche passt.
           </p>
         </div>
 
@@ -132,7 +134,7 @@ paths:
         <div className="card" style={{ borderLeft: '2px solid var(--accent)' }}>
           <h4 style={{ marginTop: 0 }}>Merksatz fuer rules/</h4>
           <p style={{ marginBottom: 0, fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: '1.1rem' }}>
-            „Global, imperativ, thematisch getrennt, mit paths: wo moeglich."
+            „Imperativ, thematisch getrennt, mit paths: wo moeglich. User-Level fuer persoenliche Regeln, Projekt-Level fuer Team-Regeln."
           </p>
         </div>
       </div>
